@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website resmi Game Buku Ajaib di Desa Penyihir. Unduh dan mainkan sekarang.">
+    <title>Buku Ajaib di Desa Penyihir | Official Game Site</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           VARIABLES & RESET
+           ========================================= */
+        :root {
+            --mc-green: #3c8527;
+            --mc-green-light: #56ad3b;
+            --mc-dark: #191919;
+            --mc-darker: #111111;
+            --mc-gray: #2d2d2d;
+            --text-white: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --accent-magic: #8e44ad;
+            --accent-collab: #e67e22;
+            --trakteer-red: #be1e2d; /* Warna Merah Trakteer */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: var(--mc-darker);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid #333;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .nav-brand img { height: 40px; width: auto; transition: transform 0.3s; }
+        .nav-brand img:hover { transform: scale(1.05); }
+
+        .nav-menu { display: flex; gap: 25px; align-items: center; }
+        
+        .nav-menu a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-menu a:not(.nav-btn):hover { color: var(--mc-green-light); }
+
+        .nav-btn {
+            background-color: var(--mc-green);
+            padding: 8px 20px;
+            border-radius: 4px;
+            border-bottom: 3px solid #265c18;
+            color: white;
+        }
+        .nav-btn:hover {
+            background-color: var(--mc-green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(60, 133, 39, 0.4);
+        }
+
+        /* Hamburger Menu Button */
+        .nav-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-white);
+            z-index: 1001;
+            transition: transform 0.3s;
+        }
+        .nav-toggle:hover { color: var(--mc-green-light); }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), var(--mc-darker)), 
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-logo img {
+            max-width: 600px;
+            width: 100%;
+            filter: drop-shadow(0 0 25px rgba(142, 68, 173, 0.6));
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero h2 {
+            margin-top: 20px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--mc-green);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 15px 40px;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 6px 0 #265c18;
+            transition: all 0.2s;
+            border-radius: 5px;
+            margin-top: 30px;
+            border: 1px solid #4caf50;
+        }
+        .btn-main:hover {
+            background-color: var(--mc-green-light);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #265c18;
+        }
+        .btn-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #265c18; }
+
+        /* =========================================
+           SECTIONS GENERAL
+           ========================================= */
+        .section { padding: 80px 10%; border-bottom: 1px solid #222; }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            color: var(--text-white);
+            position: relative;
+            letter-spacing: 2px;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 80px; height: 4px;
+            background: var(--mc-green); margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .feature-text h3 { font-size: 1.8rem; color: var(--mc-green-light); margin-bottom: 15px; }
+        .feature-image img { 
+            width: 100%; 
+            border-radius: 8px; 
+            border: 3px solid #444; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .feature-image img:hover { transform: scale(1.02); }
+
+        .video-wrapper { 
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; 
+            background: #000; border-radius: 10px; border: 2px solid #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* Dev Cards */
+        .dev-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .dev-card { 
+            background: var(--mc-gray); 
+            border-radius: 10px; 
+            overflow: hidden; 
+            text-align: center; 
+            border: 1px solid #333;
+            transition: transform 0.3s;
+        }
+        .dev-card:hover { transform: translateY(-5px); border-color: var(--mc-green); }
+        .dev-img-box { height: 280px; overflow: hidden; }
+        .dev-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .dev-card:hover .dev-img-box img { transform: scale(1.1); }
+        .dev-content { padding: 20px; }
+
+        /* =========================================
+           COLLABORATOR & SUPPORT STYLES
+           ========================================= */
+        .collab-showcase, .support-showcase {
+            background: linear-gradient(145deg, #222, #1a1a1a);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+        
+        .collab-showcase {
+            border: 2px solid var(--accent-collab);
+            box-shadow: 0 0 40px rgba(230, 126, 34, 0.15);
+        }
+        
+        /* Gaya Khusus Trakteer */
+        .support-showcase {
+            border: 2px solid var(--trakteer-red);
+            box-shadow: 0 0 30px rgba(190, 30, 45, 0.2);
+            background: linear-gradient(145deg, #2b1515, #1a1a1a);
+        }
+
+        .collab-badge {
+            background: var(--accent-collab);
+            color: #000;
+            font-weight: 800;
+            padding: 5px 15px;
+            position: absolute;
+            top: 20px; right: 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .collab-logo-big img {
+            width: 160px; height: 160px; object-fit: contain;
+            margin-bottom: 20px; border-radius: 50%;
+            background: #000; padding: 15px;
+            border: 4px solid #333; transition: transform 0.4s;
+        }
+        .collab-showcase:hover .collab-logo-big img {
+            transform: rotate(5deg) scale(1.1);
+            border-color: var(--accent-collab);
+        }
+
+        .btn-partner {
+            display: inline-block; margin-top: 25px; padding: 12px 30px;
+            background: transparent; border: 2px solid var(--accent-collab);
+            color: var(--accent-collab); text-decoration: none; font-weight: bold;
+            border-radius: 50px; transition: all 0.3s;
+        }
+        .btn-partner:hover {
+            background: var(--accent-collab); color: #fff;
+            box-shadow: 0 0 20px rgba(230, 126, 34, 0.6);
+        }
+
+        /* Tombol Trakteer */
+        .btn-trakteer {
+            display: inline-flex; align-items: center; gap: 10px;
+            margin-top: 25px; padding: 15px 40px;
+            background-color: var(--trakteer-red);
+            border: 2px solid #d92335;
+            color: white; text-decoration: none; font-weight: bold; font-size: 1.1rem;
+            border-radius: 50px; transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(190, 30, 45, 0.3);
+        }
+        .btn-trakteer:hover {
+            background-color: #a31826;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(190, 30, 45, 0.5);
+        }
+
+        /* =========================================
+           DOWNLOAD SECTION
+           ========================================= */
+        #download {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+        }
+        .download-info { margin-top: 15px; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background: #080808; padding: 50px 10%;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            border-top: 1px solid #333; gap: 20px;
+        }
+        .social-links a {
+            color: var(--text-white); font-size: 1.5rem; margin-left: 20px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover { color: var(--mc-green-light); }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav-toggle { display: block; }
+            .nav-menu {
+                position: fixed; top: 0; right: -100%;
+                width: 80%; height: 100vh;
+                background-color: #111;
+                flex-direction: column; justify-content: center;
+                transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.9);
+                border-left: 3px solid var(--mc-green);
+            }
+            .nav-menu.active { right: 0; }
+            .nav-menu a { font-size: 1.3rem; margin: 15px 0; }
+            
+            .features-grid { grid-template-columns: 1fr; text-align: center; }
+            .feature-image { order: -1; margin-bottom: 25px; }
+            .section { padding: 60px 5%; }
+            .footer { flex-direction: column; text-align: center; }
+            .social-links { margin-top: 20px; }
+            .social-links a { margin: 0 10px; }
+            .hero-logo img { width: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="#"><img src="LogoStudioBound.png" alt="Studio Logo"></a>
+        </div>
+
+        <div class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="nav-menu" id="navMenu">
+            <a href="#hero">Home</a>
+            <a href="#about">Cerita</a>
+            <a href="#trailer">Cuplikan</a>
+            <a href="#developers">Tim</a>
+            <a href="#partner" style="color: var(--accent-collab);">Partner</a> 
+            <a href="#download" class="nav-btn">DOWNLOAD</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-logo">
+            <img src="JudulGameIni.png" alt="Logo Game">
+        </div>
+        <h2>Petualangan Menarik Menanti Anda</h2>
+        <a href="#download" class="btn-main">
+            <i class="fas fa-play" style="margin-right: 10px;"></i> MAIN SEKARANG
+        </a>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">Tentang Game</h2>
+        <div class="features-grid">
+            <div class="feature-text">
+                <h3>Rahasia Desa Penyihir</h3>
+                <p style="color: #ccc; line-height: 1.8;">
+                    Buku kuno telah terbuka. Sebagai murid penyihir muda, tugas Anda adalah mengumpulkan halaman yang hilang. Jelajahi dunia, lawan monster, dan kembalikan kedamaian desa.
+                </p>
+                <ul style="margin-top: 20px; list-style: none; color: var(--mc-green-light);">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-map-marked-alt"></i> Open World Exploration</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-users"></i> NPC & Quest Interaktif</li>
+                    <li><i class="fas fa-paint-brush"></i> Pixel Art High-Definition</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="LogoStud.jpg" alt="Gameplay">
+            </div>
+        </div>
+    </section>
+
+    <section id="trailer" class="section" style="background-color: #141414;">
+        <h2 class="section-title">Cuplikan</h2>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/xvFZjo5PgG0" title="Game Trailer" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section id="partner" class="section" style="background-color: var(--mc-darker);">
+        <h2 class="section-title">Partner Kolaborasi</h2>
+        
+        <div class="collab-showcase">
+            <div class="collab-badge">Official Partner</div>
+            
+            <div class="collab-logo-big">
+                <img src="https://via.placeholder.com/200x200/e67e22/ffffff?text=LOGO+PARTNER" alt="Logo Partner">
+            </div>
+            
+            <h3 style="font-size: 1.8rem; margin-bottom: 10px; color: white;">NAMA STUDIO PARTNER</h3>
+            
+            <p style="color: #ccc; margin-bottom: 25px;">
+                Terima kasih kepada partner kami yang telah menyediakan asset musik dan desain karakter yang luar biasa.
+            </p>
+            
+            <a href="https://link-website-partner-anda.com" target="_blank" class="btn-partner">
+                KUNJUNGI STUDIO PARTNER <i class="fas fa-external-link-alt" style="margin-left: 5px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="developers" class="section" style="background-color: var(--mc-dark);">
+        <h2 class="section-title">Tim Pengembang</h2>
+        <div class="dev-container">
+            <div class="dev-card">
+                <div class="dev-img-box"><img src="elldev.jpg" alt="Ell"></div>
+                <div class="dev-content">
+                    <h3>Ell</h3>
+                    <p style="color: var(--text-muted);">Lead Programmer</p>
+                </div>
+            </div>
+            <div class="dev-card">
+                <div class="dev-img-box"><img src="DikaPFP.jpg" alt="StarFall"></div>
+                <div class="dev-content">
+                    <h3>StarFall</h3>
+                    <p style="color: var(--text-muted);">Art Director</p>
+                </div>
+            </div>
+            <div class="dev-card">
+                <div class="dev-img-box"><img src="NapCat.jpg" alt="Catnap"></div>
+                <div class="dev-content">
+                    <h3>Catnap</h3>
+                    <p style="color: var(--text-muted);">Story Writer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="support" class="section" style="background-color: var(--mc-darker);">
+        <h2 class="section-title">Dukung Kami</h2>
+        
+        <div class="support-showcase">
+            <div style="margin-bottom: 20px;">
+                <i class="fas fa-heart" style="font-size: 3rem; color: var(--trakteer-red);"></i>
+            </div>
+            
+            <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: white;">Suka dengan Game Ini?</h3>
+            
+            <p style="color: #ccc; margin-bottom: 25px; line-height: 1.8; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Pengembangan game ini dilakukan secara independen. Jika Anda menikmati petualangan di Desa Penyihir dan ingin mendukung kami untuk terus berkarya (atau sekadar mentraktir kopi untuk begadang), silakan kunjungi halaman Trakteer kami.
+            </p>
+            
+            <a href="https://trakteer.id/spellboundstudio" target="_blank" class="btn-trakteer">
+                <i class="fas fa-coffee"></i> TRAKTIR KAMI DI TRAKTEER
+            </a>
+        </div>
+    </section>
+
+    <section id="download" class="section">
+        <h2 class="section-title">Mulai Petualangan</h2>
+        <p style="margin-bottom: 30px; font-size: 1.2rem;">Siap untuk menyelamatkan desa? Unduh sekarang gratis!</p>
+        
+        <a href="https://www.youtube.com/embed/xvFZjo5PgG0" target="_blank" class="btn-main">
+            <i class="fas fa-download" style="margin-right: 10px;"></i> UNDUH DARI MEDIAFIRE
+        </a>
+        
+        <div class="download-info">
+            <p><i class="fab fa-windows"></i> Kompatibel: Windows 10/11 | Versi: 1.0.2 | Ukuran: 250 MB</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">
+            <span style="font-weight: bold; font-size: 1.2rem; color: white;">SpellBound Studio</span>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">&copy; 2025 Hak Cipta Dilindungi.</p>
+        </div>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navIcon = navToggle.querySelector('i');
+
+        // Toggle Menu saat tombol Hamburger diklik
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            if (navMenu.classList.contains('active')) {
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu otomatis saat salah satu link diklik
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            });
+        });
+    </script>
+
+</body>
+</html>
